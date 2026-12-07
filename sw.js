@@ -1,5 +1,5 @@
-// Sổ Piano: lưu sẵn app để mở khi không có mạng. Phiên bản: b5c802dc8a
-const C = 'sopiano-b5c802dc8a', FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+// Sổ Piano: lưu sẵn app để mở khi không có mạng. Phiên bản: f2226d925d
+const C = 'sopiano-f2226d925d', FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
